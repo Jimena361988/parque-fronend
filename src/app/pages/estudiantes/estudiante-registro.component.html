@@ -1,0 +1,40 @@
+<div class="max-w-2xl mx-auto p-8 bg-white rounded-2xl shadow-sm border border-gray-100">
+  <h2 class="text-2xl font-bold text-gray-900 mb-6">Registrar Nuevo Estudiante</h2>
+  
+  <form (ngSubmit)="guardarEstudiante()" #form="ngForm" class="space-y-5">
+    <div>
+      <label class="block text-sm font-medium text-gray-700">Nombre Completo</label>
+      <input [(ngModel)]="estudiante.nombre" name="nombre" required 
+             class="w-full mt-1 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700">Email</label>
+      <input [(ngModel)]="estudiante.email" name="email" type="email" required 
+             class="w-full mt-1 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700">Programa Académico</label>
+      <input [(ngModel)]="estudiante.programa" name="programa" 
+             class="w-full mt-1 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700">Horas</label>
+      <input [(ngModel)]="estudiante.horas" name="horas" type="number" 
+             class="w-full mt-1 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+    </div>
+
+    <div class="pt-4 flex gap-4">
+      <button type="submit" 
+              class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition-all shadow-md">
+        Guardar Estudiante
+      </button>
+      <button type="button" routerLink="/estudiantes"
+              class="px-6 py-3 rounded-xl font-semibold text-gray-600 hover:bg-gray-100 transition-all">
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,46 @@
+<div class="max-w-4xl mx-auto px-6 py-10 w-full">
+  <div class="mb-8">
+    <h2 class="text-3xl font-extrabold text-gray-950 tracking-tight">Registro de Servicio</h2>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-8">
+    <form (ngSubmit)="guardarServicio()" class="space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-gray-700">Beneficiario *</label>
+          <select [(ngModel)]="beneficiarioId" name="beneficiarioId" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm">
+            <option [value]="null" disabled>-- Seleccione Beneficiario --</option>
+            <option *ngFor="let ben of listaBeneficiarios" [value]="ben.id">{{ ben.nombre }}</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-gray-700">Estudiante *</label>
+          <select [(ngModel)]="estudianteId" name="estudianteId" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm">
+            <option [value]="null" disabled>-- Seleccione Estudiante --</option>
+            <option *ngFor="let est of listaEstudiantes" [value]="est.id">{{ est.nombre }}</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-gray-700">Facultad *</label>
+          <select [(ngModel)]="facultad" name="facultad" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm">
+            <option value="" disabled>-- Seleccione --</option>
+            <option *ngFor="let fac of facultades" [value]="fac">{{ fac }}</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-gray-700">Tipo de Servicio *</label>
+          <input type="text" [(ngModel)]="tipoServicio" name="tipoServicio" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-3 pt-4">
+        <button type="button" (click)="router.navigate(['/dashboard'])" class="px-5 py-2.5 rounded-xl border border-gray-200 text-sm font-bold">Cancelar</button>
+        <button type="submit" class="bg-blue-600 text-white px-6 py-2.5 rounded-xl text-sm font-bold">💾 Guardar Registro</button>
+      </div>
+    </form>
+  </div>
+</div>

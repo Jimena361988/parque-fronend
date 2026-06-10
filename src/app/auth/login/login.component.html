@@ -1,0 +1,67 @@
+<div class="min-h-screen flex">
+
+  <!-- LADO IZQUIERDO (branding) -->
+  <div class="hidden md:flex w-1/2 bg-gradient-to-br from-blue-700 to-indigo-900 text-white items-center justify-center p-10">
+
+    <div>
+      <h1 class="text-4xl font-bold mb-4">
+        Uniremington al Parque
+      </h1>
+
+      <p class="text-lg opacity-80">
+        Sistema de registro, gestión e impacto social
+      </p>
+
+      <div class="mt-6 text-sm opacity-70">
+        Proyección social • Salud • Jurídico • Comunidad
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LADO DERECHO (login) -->
+  <div class="w-full md:w-1/2 flex items-center justify-center bg-gray-50">
+
+    <div class="bg-white p-8 rounded-2xl shadow-lg w-96">
+
+      <h2 class="text-2xl font-bold mb-1">Bienvenido</h2>
+      <p class="text-sm text-gray-500 mb-6">
+        Inicia sesión para continuar
+      </p>
+
+      <!-- EMAIL -->
+      <input
+        class="border rounded-lg p-3 w-full mb-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        [(ngModel)]="email"
+        placeholder="Correo electrónico"
+      />
+
+      <!-- PASSWORD -->
+      <input
+        class="border rounded-lg p-3 w-full mb-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        [(ngModel)]="password"
+        type="password"
+        placeholder="Contraseña"
+      />
+
+      <!-- BOTÓN -->
+      <button
+        class="bg-blue-600 hover:bg-blue-700 transition text-white w-full p-3 rounded-lg font-semibold"
+        (click)="login()">
+        Entrar
+      </button>
+
+      <!-- LINKS -->
+      <div class="flex justify-center text-sm mt-4 text-blue-600">
+
+      <a [routerLink]="['/register']" class="hover:underline">
+        Vulevete un beneficiario
+      </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

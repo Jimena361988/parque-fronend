@@ -1,0 +1,56 @@
+
+<div class="max-w-7xl mx-auto px-6 py-10 w-full flex-1">
+  
+  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+    <div>
+      <h2 class="text-3xl font-extrabold text-gray-950 tracking-tight">Gestión de Beneficiarios</h2>
+      <p class="text-sm text-gray-500 mt-1">Control de caracterización socioeconómica de comunidades en territorio.</p>
+    </div>
+  
+  </div>
+
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-gray-50 border-b border-gray-100 text-xs font-bold text-gray-500 uppercase tracking-wider">
+          <tr>
+            <th class="p-4 pl-6">ID</th>
+            <th class="p-4">Nombre Completo</th>
+            <th class="p-4">Documento</th>
+            <th class="p-4">Edad</th>
+            <th class="p-4">Municipio</th>
+            <th class="p-4">Tipo Población</th>
+            <th class="p-4 text-right pr-6">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="text-sm text-gray-600 divide-y divide-gray-50">
+          
+          <tr *ngFor="let b of listaBeneficiarios" class="hover:bg-gray-50/60 transition-colors">
+            <td class="p-4 pl-6 font-mono text-xs text-gray-400">#{{ b.id }}</td>
+            <td class="p-4 font-semibold text-gray-900">{{ b.nombre }}</td>
+            <td class="p-4">{{ b.documento }}</td>
+            <td class="p-4">{{ b.edad }} años</td>
+            <td class="p-4">
+              <span class="px-2.5 py-1 text-xs font-medium bg-gray-100 text-gray-700 rounded-lg">
+                {{ b.municipio }}
+              </span>
+            </td>
+            <td class="p-4 text-xs font-medium text-indigo-600">{{ b.tipoPoblacion }}</td>
+            <td class="p-4 text-right pr-6 space-x-3">
+              <button (click)="eliminar(b.id)" class="text-red-600 hover:text-red-800 font-semibold text-xs bg-red-50 px-2 py-1 rounded-md transition-colors">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="listaBeneficiarios.length === 0">
+            <td colspan="7" class="p-8 text-center text-gray-400 text-sm">
+              No hay beneficiarios registrados en el sistema actualmente.
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+<div class="max-w-6xl mx-auto p-6 bg-white rounded-2xl shadow-sm border border-gray-100">
+  <div class="flex justify-between items-center mb-6">
+    <div>
+      <h2 class="text-2xl font-bold text-gray-900">Lista de Estudiantes</h2>
+      <p class="text-sm text-gray-500">Gestión de usuarios registrados en el sistema</p>
+    </div>
+    <a routerLink="/registrar-estudiante" 
+   class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-semibold transition-all shadow-md shadow-blue-100 no-underline">
+  <span>+ Nuevo Estudiante</span>
+</a>
+  </div>
+
+  <div class="overflow-hidden rounded-xl border border-gray-200" *ngIf="estudiantes$ | async as estudiantes; else loading">
+    <table class="w-full text-left text-sm text-gray-600">
+      <thead class="bg-gray-50 text-gray-700 uppercase font-semibold">
+        <tr>
+          <th class="px-6 py-4">Nombre</th>
+          <th class="px-6 py-4">Email</th>
+          <th class="px-6 py-4">Programa</th>
+          <th class="px-6 py-4">Horas</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+        <tr *ngFor="let est of estudiantes" class="hover:bg-blue-50/50 transition-colors">
+          <td class="px-6 py-4 font-medium text-gray-900">{{ est.nombre }}</td>
+          <td class="px-6 py-4">{{ est.email }}</td>
+          <td class="px-6 py-4">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+              {{ est.programa }}
+            </span>
+          </td>
+          <td class="px-6 py-4">{{ est.horas }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #loading>
+    <div class="flex flex-col items-center justify-center py-12 text-gray-400">
+      <p>Cargando información...</p>
+    </div>
+  </ng-template>
+</div>

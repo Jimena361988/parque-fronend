@@ -1,0 +1,152 @@
+<div class="min-h-screen bg-slate-50/50 py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+  
+  <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/80 w-full max-w-3xl border border-slate-100 overflow-hidden">
+    
+    <div class="bg-gradient-to-r from-blue-700 to-indigo-800 px-8 py-6 text-white relative">
+      <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl font-bold">
+        UR
+      </div>
+      <span class="text-blue-200 text-xs font-bold uppercase tracking-wider block mb-1">
+        Módulo operativo • Proyección Social
+      </span>
+      <h1 class="text-2xl font-extrabold tracking-tight">
+        Registro Único de Beneficiarios
+      </h1>
+      <p class="text-blue-100/80 text-xs mt-1">
+        Capture la información básica de la persona atendida en territorio para la caracterización institucional.
+      </p>
+    </div>
+
+    <div class="p-8">
+      
+      <div class="mb-8">
+        <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4 pb-2 border-b border-slate-100">
+          1. Datos Personales
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Nombre Completo *</label>
+            <input type="text" [(ngModel)]="nombre"
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all"
+                   placeholder="Ej. Juan Pérez">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Documento de Identidad *</label>
+            <input type="text" [(ngModel)]="documento"
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all"
+                   placeholder="C.C. / T.I. / CE">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Edad *</label>
+            <input type="number" [(ngModel)]="edad"
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all"
+                   placeholder="Edad en años">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Género *</label>
+            <select [(ngModel)]="genero"
+                    class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all appearance-none cursor-pointer">
+              <option value="" disabled selected>Seleccione género</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Femenino">Femenino</option>
+              <option value="Otro">Otro / No especifica</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4 pb-2 border-b border-slate-100">
+          2. Ubicación y Contacto
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="md:col-span-1">
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Teléfono de Contacto</label>
+            <input type="text" [(ngModel)]="telefono"
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all"
+                   placeholder="Ej. 3001234567">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Municipio *</label>
+            <input type="text" [(ngModel)]="municipio"
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all"
+                   placeholder="Ej. Medellín, Támesis">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Barrio o Vereda *</label>
+            <input type="text" [(ngModel)]="barrio"
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all"
+                   placeholder="Sector de residencia">
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4 pb-2 border-b border-slate-100">
+          3. Información del Servicio
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Tipo de Población *</label>
+            <select [(ngModel)]="tipoPoblacion"
+                    class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all cursor-pointer">
+              <option value="" disabled selected>Seleccione perfil</option>
+              <option value="Comunidad General">Comunidad General</option>
+              <option value="Emprendedor">Emprendedor</option>
+              <option value="Empresario">Empresario / Micro</option>
+              <option value="Productor Rural">Productor Rural</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Área / Servicio Requerido *</label>
+            <select [(ngModel)]="servicioSolicitado"
+                    class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all cursor-pointer">
+              <option value="" disabled selected>Seleccione el servicio</option>
+              <option value="Bienestar Animal (Veterinaria)">Bienestar Animal (Veterinaria)</option>
+              <option value="Brigada Jurídica (Consultorio)">Brigada Jurídica (Asesoría Legal)</option>
+              <option value="Asesoría Empresarial / Contable">Asesoría Empresarial / Contable</option>
+              <option value="Diseño de Imagen Corporativa">Diseño de Imagen Corporativa</option>
+              <option value="Servicios de Salud (Atención Médica)">Servicios de Salud (Atención Médica/Nutrición)</option>
+              <option value="Asesoría en Ingeniería y Medio Ambiente">Asesoría en Ingeniería y Medio Ambiente</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 mt-6 flex items-start gap-3">
+        <div class="flex items-center h-5">
+          <input type="checkbox" [(ngModel)]="autorizacion"
+                 class="w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-blue-500 cursor-pointer">
+        </div>
+        <div class="text-xs text-slate-500 leading-relaxed">
+          <label class="font-semibold text-slate-700 cursor-pointer select-none">
+            Autorización de tratamiento de datos personales *
+          </label>
+          <p class="mt-0.5">
+            Consiento que la Corporación Universitaria Remington almacene y trate mis datos recopilados en esta jornada para fines estrictamente académicos, estadísticos y de seguimiento institucional.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex justify-end">
+        <button (click)="registrar()"
+                [disabled]="!autorizacion"
+                class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-bold text-sm px-8 py-3.5 rounded-xl shadow-lg shadow-green-100 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none flex items-center justify-center gap-2">
+          <span>💾</span> Registrar Beneficiario
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
